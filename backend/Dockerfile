@@ -1,0 +1,17 @@
+FROM golang:1.25-alpine
+
+WORKDIR /app
+
+# install dependencies
+COPY go.mod go.sum ./
+RUN go mod download
+
+# copy source
+COPY . .
+
+# build beego app
+RUN go build -o main .
+
+EXPOSE 8080
+
+CMD ["./main"]
